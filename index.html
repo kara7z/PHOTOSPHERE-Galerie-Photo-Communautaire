@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhotoSphere - Share Your Vision</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Work+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #f97316;
+            --light: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: var(--light);
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .navbar {
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .hero-content {
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .feature-card {
+            animation: fadeIn 0.8s ease-out both;
+        }
+
+        .feature-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .feature-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .feature-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .photo-grid img {
+            transition: transform 0.4s ease, filter 0.4s ease;
+        }
+
+        .photo-grid img:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50">
+
+    <!-- Navigation -->
+    <nav class="navbar fixed w-full top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </div>
+                    <span class="text-2xl font-bold text-slate-900">PhotoSphere</span>
+                </a>
+
+                <!-- Nav Links -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-slate-900 font-medium hover:text-orange-500 transition">Home</a>
+                    <a href="explore.html" class="text-slate-600 hover:text-orange-500 transition">Explore</a>
+                    <a href="pricing.html" class="text-slate-600 hover:text-orange-500 transition">Pricing</a>
+                    <a href="about.html" class="text-slate-600 hover:text-orange-500 transition">About</a>
+                </div>
+
+                <!-- Auth Buttons -->
+                <div class="flex items-center space-x-4">
+                    <a href="login.html" class="text-slate-600 hover:text-orange-500 transition font-medium">Login</a>
+                    <a href="register.html"
+                        class="bg-orange-500 text-white px-6 py-2.5 rounded-full hover:bg-orange-600 transition font-medium">Sign
+                        Up</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient pt-32 pb-20 text-white min-h-screen flex items-center">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="hero-content text-center max-w-4xl mx-auto">
+                <h1 class="text-6xl md:text-8xl font-bold mb-6 leading-tight">
+                    Share Your <span class="text-orange-500">Vision</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-slate-300 mb-12 font-light">
+                    Join a community of passionate photographers. Share your work, discover inspiration, and connect
+                    with creators worldwide.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="register.html"
+                        class="bg-orange-500 text-white px-8 py-4 rounded-full hover:bg-orange-600 transition text-lg font-semibold">
+                        Start Creating
+                    </a>
+                    <a href="explore.html"
+                        class="glass-effect text-white px-8 py-4 rounded-full hover:bg-white/20 transition text-lg font-semibold">
+                        Explore Gallery
+                    </a>
+                </div>
+            </div>
+
+            <!-- Featured Stats -->
+            <div class="grid grid-cols-3 gap-8 mt-20 max-w-3xl mx-auto">
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-orange-500 mb-2">50K+</div>
+                    <div class="text-slate-300">Photographers</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-orange-500 mb-2">2M+</div>
+                    <div class="text-slate-300">Photos Shared</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-orange-500 mb-2">150+</div>
+                    <div class="text-slate-300">Countries</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold text-slate-900 mb-4">Why PhotoSphere?</h2>
+                <p class="text-xl text-slate-600">Everything you need to showcase your photography</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="feature-card hover-lift bg-slate-50 p-8 rounded-2xl">
+                    <div class="w-16 h-16 bg-orange-500 rounded-2xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-3">Unlimited Storage</h3>
+                    <p class="text-slate-600">Pro members get unlimited photo uploads with full resolution preservation
+                        and automatic backups.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="feature-card hover-lift bg-slate-50 p-8 rounded-2xl">
+                    <div class="w-16 h-16 bg-orange-500 rounded-2xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-3">Community First</h3>
+                    <p class="text-slate-600">Connect with photographers worldwide. Share feedback, get inspired, and
+                        grow together.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="feature-card hover-lift bg-slate-50 p-8 rounded-2xl">
+                    <div class="w-16 h-16 bg-orange-500 rounded-2xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-3">Advanced Analytics</h3>
+                    <p class="text-slate-600">Track views, engagement, and audience insights to understand what
+                        resonates with viewers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Showcase -->
+    <section class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold text-slate-900 mb-4">Featured Work</h2>
+                <p class="text-xl text-slate-600">Discover stunning photography from our community</p>
+            </div>
+
+            <div class="photo-grid grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="overflow-hidden rounded-2xl h-64 bg-slate-300">
+                    <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=500" alt="Photo 1"
+                        class="w-full h-full object-cover">
+                </div>
+                <div class="overflow-hidden rounded-2xl h-64 bg-slate-300">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500" alt="Photo 2"
+                        class="w-full h-full object-cover">
+                </div>
+                <div class="overflow-hidden rounded-2xl h-64 bg-slate-300">
+                    <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=500" alt="Photo 3"
+                        class="w-full h-full object-cover">
+                </div>
+                <div class="overflow-hidden rounded-2xl h-64 bg-slate-300">
+                    <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=500" alt="Photo 4"
+                        class="w-full h-full object-cover">
+                </div>
+                <div class="overflow-hidden rounded-2xl h-64 bg-slate-300 md:col-span-2">
+                    <img src="https://images.unsplash.com/photo-1511884642898-4c92249e20b6?w=800" alt="Photo 5"
+                        class="w-full h-full object-cover">
+                </div>
+                <div class="overflow-hidden rounded-2xl h-64 bg-slate-300">
+                    <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=500" alt="Photo 6"
+                        class="w-full h-full object-cover">
+                </div>
+                <div class="overflow-hidden rounded-2xl h-64 bg-slate-300">
+                    <img src="https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=500" alt="Photo 7"
+                        class="w-full h-full object-cover">
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="explore.html"
+                    class="inline-block bg-slate-900 text-white px-8 py-4 rounded-full hover:bg-slate-800 transition text-lg font-semibold">
+                    View All Photos
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 bg-gradient-to-br from-orange-500 to-orange-600 text-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-5xl font-bold mb-6">Ready to Share Your Story?</h2>
+            <p class="text-xl mb-8 text-orange-100">Join thousands of photographers showcasing their best work</p>
+            <a href="register.html"
+                class="inline-block bg-white text-orange-500 px-10 py-4 rounded-full hover:bg-slate-100 transition text-lg font-bold">
+                Get Started Free
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">PhotoSphere</h3>
+                    <p class="text-slate-400">Share your vision with the world</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Product</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li><a href="explore.html" class="hover:text-white transition">Explore</a></li>
+                        <li><a href="pricing.html" class="hover:text-white transition">Pricing</a></li>
+                        <li><a href="#" class="hover:text-white transition">Features</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li><a href="about.html" class="hover:text-white transition">About</a></li>
+                        <li><a href="#" class="hover:text-white transition">Blog</a></li>
+                        <li><a href="#" class="hover:text-white transition">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li><a href="#" class="hover:text-white transition">Privacy</a></li>
+                        <li><a href="#" class="hover:text-white transition">Terms</a></li>
+                        <li><a href="#" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 text-center text-slate-400">
+                <p>&copy; 2025 PhotoSphere. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
